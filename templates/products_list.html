@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Товары</title>
+</head>
+<body>
+<h1>Товары</h1>
+
+{% for product in products %}
+<div style="display:flex">
+    {% if product.picture %}
+    <img src="{{ product.picture }}" style="height: 100px; width: 100px">
+    {% else %}
+    <img src="/media/picture.png" style="height: 100px; width: 100px">
+    {% endif %}
+
+    <div>
+        <p>{{ product.category }} | {{ product.name }}</p>
+        <p>Описание товара: {{ product.description }}</p>
+        <p>Производитель: {{ product.producer }}</p>
+        <p>Поставщик: {{ product.supplier }}</p>
+        <p>Цена: {{ product.price }}</p>
+        <p>Единица измерения: {{ product.measures}}</p>
+        <p>Количество на складе: {{ product.count }}</p>
+    </div>
+    <div {% if product.discount > 15 %}
+            style="background-color:#2E8B57"
+        {% endif %} >Действующая скидка: {{ product.discount }}</div>
+
+    </div>
+{% endfor %}
+
+</body>
+</html>
