@@ -20,7 +20,7 @@ from django.contrib import admin
 from django.urls import path
 
 from core import settings
-from products.views import ListView, hash_pass, ProductCreateView, ProductUpdateView, ProductDeleteView
+from products.views import ListView, hash_pass, ProductCreateView, ProductUpdateView, ProductDeleteView, log_as_guest
 
 from django.contrib.auth.views import LoginView, LogoutView
 
@@ -31,6 +31,7 @@ urlpatterns = [
     path('', LoginView.as_view(template_name='login.html'), name='home'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('hash/', hash_pass, name='hash'),
+    path('login_guest/', log_as_guest),
 
     path('list/', ListView.as_view(), name='list'),
     path('create/', ProductCreateView.as_view(), name='product_create'),

@@ -37,8 +37,6 @@ class User(AbstractUser):
     role = models.CharField('user_role', choices=choices,
                             max_length=20, default='client')
 
-    def __str__(self):
-        return self.get_full_name()
 
 
 class Order(models.Model):
@@ -55,4 +53,3 @@ class OrderProduct(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.IntegerField()
-

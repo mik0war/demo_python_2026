@@ -1,7 +1,8 @@
+from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
 from django.http import HttpResponse, HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 
@@ -17,6 +18,10 @@ def hash_pass(request):
 
     return HttpResponse('ok')
 
+def log_as_guest(request):
+    logout(request)
+    return redirect(reverse_lazy('list'))
+
 
 # Create your views here.
 from django.views.generic import ListView
@@ -26,7 +31,6 @@ class ListView(ListView):
     model = Product
     template_name = 'products_list.html'
     context_object_name = 'products'
-    paginate_by = None  # опционально
 
     def get_queryset(self):
         queryset = super().get_queryset()
