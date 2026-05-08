@@ -1,4 +1,4 @@
-from django.contrib.auth.models import AbstractUser
+
 from django.db import models
 
 # Create your models here.
@@ -17,9 +17,15 @@ class Product(models.Model):
     discount = models.IntegerField()
     quantity = models.IntegerField()
     description = models.TextField()
-    photo = models.ImageField(blank=True, null=True)
+    photo = models.ImageField(upload_to='media/', blank=True, null=True)
 
     orders = models.ManyToManyField('products.Order', through='OrderProduct')
+
+    @property
+    def final_price(self):
+        return round(self.price * (100 - self.discount) / 100, 2)
+
+from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
     choices = (
@@ -28,7 +34,8 @@ class User(AbstractUser):
         ('client', 'Авторизованный клиент')
     )
 
-    role = models.CharField('user_role', choices=choices, max_length=20, default='client')
+    role = models.CharField('user_role', choices=choices,
+                            max_length=20, default='client')
 
     def __str__(self):
         return self.get_full_name()

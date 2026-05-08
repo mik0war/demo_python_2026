@@ -16,17 +16,26 @@ Including another URLconf
 """
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.contrib.auth.views import LoginView, LogoutView
+
 from django.urls import path
 
 from core import settings
-from products.views import ListView
+from products.views import ListView, hash_pass, ProductCreateView, ProductUpdateView, ProductDeleteView
+
+from django.contrib.auth.views import LoginView, LogoutView
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('login/', LoginView.as_view(template_name='login.html'), name='home'),
+    path('', LoginView.as_view(template_name='login.html'), name='home'),
     path('logout/', LogoutView.as_view(), name='logout'),
-    path('', ListView.as_view(), name='products'),
+    path('hash/', hash_pass, name='hash'),
+
+    path('list/', ListView.as_view(), name='list'),
+    path('create/', ProductCreateView.as_view(), name='product_create'),
+    path('<int:pk>/edit/', ProductUpdateView.as_view(), name='product_update'),
+    path('<int:pk>/delete/', ProductDeleteView.as_view(), name='product_delete'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
